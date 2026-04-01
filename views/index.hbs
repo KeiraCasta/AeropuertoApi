@@ -1,0 +1,514 @@
+<div class="container">
+
+<header class="hero">
+
+<h1>✈️ Aeropuerto API ✈️</h1>
+
+<p class="subtitle">
+Esta API permite consultar y administrar información básica de un aeropuerto.
+Aquí puedes encontrar datos sobre vuelos, aviones, pasajeros, pilotos y puertas
+de embarque. Está pensada para que desarrolladores puedan usar estos datos
+para crear aplicaciones, sistemas de control o plataformas informativas.
+</p>
+
+<div class="baseurl">
+Base URL  
+<code>http://localhost:3001</code>
+</div>
+
+</header>
+
+
+
+<section class="quick">
+
+<h2>🚀 Quick Start</h2>
+
+<p>Ejemplo para obtener todos los vuelos:</p>
+
+<pre>
+GET http://localhost:3001/vuelos
+</pre>
+
+<p>Ejemplo usando JavaScript:</p>
+
+<pre>
+fetch("http://localhost:3001/vuelos")
+.then(res => res.json())
+.then(data => console.log(data))
+</pre>
+
+</section>
+
+
+
+<section class="status">
+
+<h2>📡 HTTP Status Codes</h2>
+
+<ul>
+<li><b>200</b> — Petición exitosa</li>
+<li><b>201</b> — Recurso creado correctamente</li>
+<li><b>400</b> — Datos inválidos</li>
+<li><b>404</b> — Recurso no encontrado</li>
+<li><b>500</b> — Error interno del servidor</li>
+</ul>
+
+</section>
+
+
+
+<section class="errors">
+
+<h2>⚠️ Error Response</h2>
+
+<pre>
+{
+ "error": true,
+ "mensaje": "Recurso no encontrado"
+}
+</pre>
+
+</section>
+
+
+
+<h2 class="resourcesTitle">📦 Resources</h2>
+
+<div class="cards">
+
+<div class="card" onclick="mostrar('aviones')">
+<h3>✈️ Aviones</h3>
+<p>Administración de aviones del aeropuerto.</p>
+</div>
+
+<div class="card" onclick="mostrar('pasajeros')">
+<h3>🧳 Pasajeros</h3>
+<p>Gestión de pasajeros registrados.</p>
+</div>
+
+<div class="card" onclick="mostrar('pilotos')">
+<h3>🧑‍✈️ Pilotos</h3>
+<p>Información de pilotos.</p>
+</div>
+
+<div class="card" onclick="mostrar('puertas')">
+<h3>🚪 Puertas</h3>
+<p>Control de puertas de embarque.</p>
+</div>
+
+<div class="card" onclick="mostrar('vuelos')">
+<h3>🛫 Vuelos</h3>
+<p>Control de vuelos programados.</p>
+</div>
+
+</div>
+
+
+
+<div id="endpoints">
+
+<!-- AVIONES -->
+
+<div id="aviones" class="grupo">
+
+<h2>✈️ Aviones Endpoints</h2>
+
+<h3>GET /aviones</h3>
+<p>Obtiene todos los aviones registrados.</p>
+
+<pre>
+[
+ { "id":1, "modelo":"Boeing 737", "capacidad":180 }
+]
+</pre>
+
+
+<h3>GET /aviones/:id</h3>
+<p>Obtiene un avión específico.</p>
+
+<ul>
+<li><b>id</b> — integer — requerido</li>
+</ul>
+
+<pre>
+{ "id":1, "modelo":"Boeing 737", "capacidad":180 }
+</pre>
+
+
+<h3>POST /aviones</h3>
+<p>Crea un nuevo avión.</p>
+
+<pre>
+{
+ "modelo":"Airbus A320",
+ "capacidad":150
+}
+</pre>
+
+
+<h3>PUT /aviones/:id</h3>
+<p>Actualiza completamente un avión.</p>
+
+<pre>
+{
+ "modelo":"Boeing 777",
+ "capacidad":300
+}
+</pre>
+
+
+<h3>PATCH /aviones/:id/capacidad</h3>
+<p>Actualiza solo la capacidad.</p>
+
+<pre>
+{
+ "capacidad":220
+}
+</pre>
+
+
+<h3>DELETE /aviones/:id</h3>
+<p>Elimina un avión.</p>
+
+<pre>
+{
+ "mensaje":"Avión eliminado"
+}
+</pre>
+
+
+<h3>GET /aviones/filtro/grandes</h3>
+<p>Obtiene aviones con gran capacidad.</p>
+
+<pre>
+[
+ { "modelo":"Boeing 777", "capacidad":300 }
+]
+</pre>
+
+</div>
+
+
+
+<!-- PASAJEROS -->
+
+<div id="pasajeros" class="grupo">
+
+<h2>🧳 Pasajeros Endpoints</h2>
+
+<h3>GET /pasajeros</h3>
+<p>Obtiene todos los pasajeros.</p>
+
+<pre>
+[
+ { "id":1, "nombre":"Ana Torres" }
+]
+</pre>
+
+
+<h3>GET /pasajeros/:id</h3>
+<p>Obtiene un pasajero por ID.</p>
+
+<ul>
+<li><b>id</b> — integer — requerido</li>
+</ul>
+
+<pre>
+{ "id":1, "nombre":"Ana Torres" }
+</pre>
+
+
+<h3>POST /pasajeros</h3>
+<p>Registra un pasajero.</p>
+
+<pre>
+{
+ "nombre":"Luis García"
+}
+</pre>
+
+
+<h3>PUT /pasajeros/:id</h3>
+<p>Actualiza un pasajero.</p>
+
+<pre>
+{
+ "nombre":"Pedro Ramírez"
+}
+</pre>
+
+
+<h3>PATCH /pasajeros/:id/nombre</h3>
+<p>Edita solo el nombre.</p>
+
+<pre>
+{
+ "nombre":"Carlos Méndez"
+}
+</pre>
+
+
+<h3>DELETE /pasajeros/:id</h3>
+<p>Elimina un pasajero.</p>
+
+<pre>
+{
+ "mensaje":"Pasajero eliminado"
+}
+</pre>
+
+
+<h3>GET /pasajeros/docs/con-visa</h3>
+<p>Obtiene pasajeros con visa.</p>
+
+<pre>
+[
+ { "nombre":"Ana Torres", "documento":"Visa" }
+]
+</pre>
+
+</div>
+
+
+
+<!-- PILOTOS -->
+
+<div id="pilotos" class="grupo">
+
+<h2>🧑‍✈️ Pilotos Endpoints</h2>
+
+<h3>GET /pilotos</h3>
+<p>Obtiene todos los pilotos.</p>
+
+<pre>
+[
+ { "id":1, "nombre":"Carlos López" }
+]
+</pre>
+
+
+<h3>GET /pilotos/:id</h3>
+<p>Obtiene piloto por ID.</p>
+
+<pre>
+{ "id":1, "nombre":"Carlos López" }
+</pre>
+
+
+<h3>POST /pilotos</h3>
+<p>Registra un piloto.</p>
+
+<pre>
+{
+ "nombre":"María Sánchez",
+ "licencia":"A12345"
+}
+</pre>
+
+
+<h3>PUT /pilotos/:id</h3>
+<p>Actualiza piloto.</p>
+
+<pre>
+{
+ "nombre":"Pedro López"
+}
+</pre>
+
+
+<h3>PATCH /pilotos/:id/nombre</h3>
+<p>Edita el nombre.</p>
+
+<pre>
+{
+ "nombre":"Luis Martínez"
+}
+</pre>
+
+
+<h3>DELETE /pilotos/:id</h3>
+<p>Elimina piloto.</p>
+
+<pre>
+{
+ "mensaje":"Piloto eliminado"
+}
+</pre>
+
+
+<h3>GET /pilotos/buscar/licencia/:licencia</h3>
+<p>Busca piloto por licencia.</p>
+
+<pre>
+{
+ "nombre":"Carlos López",
+ "licencia":"A12345"
+}
+</pre>
+
+</div>
+
+
+
+<!-- PUERTAS -->
+
+<div id="puertas" class="grupo">
+
+<h2>🚪 Puertas Endpoints</h2>
+
+<h3>GET /puertas</h3>
+<p>Obtiene todas las puertas.</p>
+
+<pre>
+[
+ { "id":1, "numero":"A1", "terminal":"T1" }
+]
+</pre>
+
+
+<h3>GET /puertas/:id</h3>
+<p>Obtiene una puerta específica.</p>
+
+<pre>
+{ "numero":"A1", "terminal":"T1" }
+</pre>
+
+
+<h3>POST /puertas</h3>
+<p>Crea una puerta.</p>
+
+<pre>
+{
+ "numero":"B3",
+ "terminal":"T2"
+}
+</pre>
+
+
+<h3>PUT /puertas/:id</h3>
+<p>Actualiza una puerta.</p>
+
+<pre>
+{
+ "numero":"A2",
+ "terminal":"T1"
+}
+</pre>
+
+
+<h3>PATCH /puertas/:id/terminal</h3>
+<p>Edita terminal.</p>
+
+<pre>
+{
+ "terminal":"T3"
+}
+</pre>
+
+
+<h3>DELETE /puertas/:id</h3>
+<p>Elimina una puerta.</p>
+
+<pre>
+{
+ "mensaje":"Puerta eliminada"
+}
+</pre>
+
+
+<h3>GET /puertas/filtro/terminal/:terminal</h3>
+<p>Obtiene puertas por terminal.</p>
+
+<pre>
+[
+ { "numero":"A1", "terminal":"T1" }
+]
+</pre>
+
+</div>
+
+
+
+<!-- VUELOS -->
+
+<div id="vuelos" class="grupo">
+
+<h2>🛫 Vuelos Endpoints</h2>
+
+<h3>GET /vuelos</h3>
+<p>Obtiene todos los vuelos.</p>
+
+<pre>
+[
+ { "id":1, "destino":"CDMX", "estado":"En tiempo" }
+]
+</pre>
+
+
+<h3>GET /vuelos/:id</h3>
+<p>Obtiene vuelo por ID.</p>
+
+<pre>
+{ "destino":"CDMX", "estado":"En tiempo" }
+</pre>
+
+
+<h3>POST /vuelos</h3>
+<p>Registra vuelo.</p>
+
+<pre>
+{
+ "destino":"Monterrey",
+ "estado":"Programado"
+}
+</pre>
+
+
+<h3>PUT /vuelos/:id</h3>
+<p>Actualiza vuelo.</p>
+
+<pre>
+{
+ "destino":"Guadalajara",
+ "estado":"Retrasado"
+}
+</pre>
+
+
+<h3>PATCH /vuelos/:id/estado</h3>
+<p>Edita estado del vuelo.</p>
+
+<pre>
+{
+ "estado":"Cancelado"
+}
+</pre>
+
+
+<h3>DELETE /vuelos/:id</h3>
+<p>Elimina vuelo.</p>
+
+<pre>
+{
+ "mensaje":"Vuelo eliminado"
+}
+</pre>
+
+
+<h3>GET /vuelos/destino/:destino</h3>
+<p>Obtiene vuelos por destino.</p>
+
+<pre>
+[
+ { "destino":"CDMX", "estado":"En tiempo" }
+]
+</pre>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="/javascripts/dashboard.js"></script>

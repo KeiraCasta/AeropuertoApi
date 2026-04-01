@@ -1,0 +1,11 @@
+<h1>Oops! Algo salió mal 🚧</h1>
+<h2>Error: {{error.status}} - {{message}}</h2>
+<p>Parece que la ruta que buscas no está en nuestro radar.</p>
+
+{{#if error.stack}}
+  <hr>
+  <details>
+    <summary>Ver detalles técnicos (Debug)</summary>
+    <pre>{{error.stack}}</pre>
+  </details>
+{{/if}}
